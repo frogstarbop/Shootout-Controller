@@ -16,7 +16,6 @@ captures/
 *.aab
 *.apk
 output-metadata.json
-
 # IntelliJ
 *.iml
 .idea/
