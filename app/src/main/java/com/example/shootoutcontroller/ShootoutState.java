@@ -1,18 +1,25 @@
 package com.example.shootoutcontroller;
 
 public class ShootoutState {
+    //List for the amount of shots taken by each team
     public final int[] taken = new int[2];
+    //List for the amount of goals scored by each team
     public final int[] goals = new int[2];
+    //List of players that have been used in each teanm
     public final boolean[][] used = new boolean[2][5];
+    //Current team
     public int team = 0; // 0 = Team 1, 1 = Team 2
 
+    /*
+    Record a player's shot result
+     */
     public void record(int player, boolean scored) {
         used[team][player] = true;
         taken[team]++;
         if (scored) goals[team]++;
         // All five have had a go, so they're all available again
         if (taken[team] % 5 == 0) used[team] = new boolean[5];
-        // FIH: the starting team alternates each series of five, so whoever
+        // the starting team alternates each series of five, so whoever
         // shot last in this series also shoots first in the next one
         boolean seriesOver = taken[0] == taken[1] && taken[0] % 5 == 0;
         if (!seriesOver) team = 1 - team;

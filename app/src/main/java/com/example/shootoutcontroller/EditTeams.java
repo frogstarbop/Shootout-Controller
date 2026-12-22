@@ -17,6 +17,7 @@ import java.util.Set;
 
 public class EditTeams extends AppCompatActivity {
 
+    //List of fields that are used to get the player numbers
     private static final int[] FIELDS = {R.id.player1_number, R.id.player2_number,
             R.id.player3_number, R.id.player4_number, R.id.player5_number};
 
@@ -31,38 +32,61 @@ public class EditTeams extends AppCompatActivity {
             return insets;
         });
 
+        //Get the current team from the intent that was passed through
         int team = getIntent().getIntExtra("team", 0);
+
+        //Find the title view and set it to the appropriate team number
         ((TextView) findViewById(R.id.txt_edit_title)).setText("Edit Team " + (team + 1));
+
+        //Set all of the fields to numerical inputs only
         for (int id : FIELDS) ((EditText) findViewById(id)).setInputType(InputType.TYPE_CLASS_NUMBER);
         ((EditText) findViewById(R.id.gk_number)).setInputType(InputType.TYPE_CLASS_NUMBER);
 
+        //Set the on click listeners to finish and next respectively
         findViewById(R.id.imageButton).setOnClickListener(v -> finish());
         findViewById(R.id.btn_edit_team_next).setOnClickListener(v -> next(team));
     }
 
+    /*
+     *
+     */
     private void next(int team) {
         String[] numbers = new String[5];
+        //the set of numbers that have already been used
         Set<String> seen = new HashSet<>();
+
+        //For all players...
         for (int i = 0; i < 5; i++) {
+            //Find the appropriate player field
             EditText field = findViewById(FIELDS[i]);
+            //Get the inputted text and trim leading and trailing whitespace
             numbers[i] = field.getText().toString().trim();
+            //If it is empty or the number has already been used then...
             if (numbers[i].isEmpty() || !seen.add(numbers[i])) {
+                //If its empty then prompt for a number, otherwise inform the user that the number is a duplicate
                 field.setError(numbers[i].isEmpty() ? "Required" : "Number already used");
+                //Focus the field
                 field.requestFocus();
                 return;
             }
         }
+        //Get the keeper's number
         EditText gk = findViewById(R.id.gk_number);
         String keeper = gk.getText().toString().trim();
 
+        //If the user selected the timed button previously. then the target is the timed activity, otherwise the target is untimed
         boolean timed = getIntent().getBooleanExtra("timed", true);
+        //If we are on the first runthrough of the team, then go to the next team, otherwise go to the appropriate shootout timed/untimed page
         Class<?> target = team == 0 ? EditTeams.class
                 : timed ? ShootoutActivity.class : ShootoutNoTimerActivity.class;
+
+        //Create a new intent and pass the team number, players, and keeper for the current team
         Intent intent = new Intent(this, target);
         intent.putExtras(getIntent()); // carries Team 1 and the timing choice forward
         intent.putExtra("team", 1);
         intent.putExtra("players" + team, numbers);
         intent.putExtra("keeper" + team, keeper);
+        //Start the next activity
         startActivity(intent);
     }
 }

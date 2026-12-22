@@ -36,6 +36,10 @@ public class HomeActivity extends AppCompatActivity {
         findViewById(R.id.btn_start_without_timing).setOnClickListener(v -> openEditTeams(false));
     }
 
+    /*
+     * Open the edit teams page
+     * @param timed: whether the button selected was the timed one
+     */
     private void openEditTeams(boolean timed) {
         Intent intent = new Intent(this, EditTeams.class);
         intent.putExtra("timed", timed);
