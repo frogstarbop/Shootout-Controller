@@ -68,50 +68,120 @@
                     android:gravity="center"
                     android:text="Team 1" />
 
-                <ImageView
-                    android:id="@+id/img_team1_score1"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:padding="4dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/placeholder" />
+                    android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/img_team1_score2"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:padding="4dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/placeholder" />
+                    <TextView
+                        android:id="@+id/txt_team1_score1"
+                        android:layout_width="56dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="20sp" />
 
-                <ImageView
-                    android:id="@+id/img_team1_score3"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:padding="4dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/placeholder" />
+                    <ImageView
+                        android:id="@+id/img_team1_score1"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/placeholder" />
+                </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/img_team1_score4"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:padding="4dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/placeholder" />
+                    android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/img_team1_score5"
+                    <TextView
+                        android:id="@+id/txt_team1_score2"
+                        android:layout_width="56dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="20sp" />
+
+                    <ImageView
+                        android:id="@+id/img_team1_score2"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/placeholder" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:padding="4dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/placeholder" />
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txt_team1_score3"
+                        android:layout_width="56dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="20sp" />
+
+                    <ImageView
+                        android:id="@+id/img_team1_score3"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/placeholder" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txt_team1_score4"
+                        android:layout_width="56dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="20sp" />
+
+                    <ImageView
+                        android:id="@+id/img_team1_score4"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/placeholder" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txt_team1_score5"
+                        android:layout_width="56dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="20sp" />
+
+                    <ImageView
+                        android:id="@+id/img_team1_score5"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/placeholder" />
+                </LinearLayout>
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/layout_score_team2"
@@ -127,50 +197,120 @@
                     android:gravity="center"
                     android:text="Team 2" />
 
-                <ImageView
-                    android:id="@+id/img_team2_score1"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:padding="4dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/placeholder" />
+                    android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/img_team2_score2"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:padding="4dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/placeholder" />
+                    <TextView
+                        android:id="@+id/txt_team2_score1"
+                        android:layout_width="56dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="20sp" />
 
-                <ImageView
-                    android:id="@+id/img_team2_score3"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:padding="4dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/placeholder" />
+                    <ImageView
+                        android:id="@+id/img_team2_score1"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/placeholder" />
+                </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/img_team2_score4"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:padding="4dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/placeholder" />
+                    android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/img_team2_score5"
+                    <TextView
+                        android:id="@+id/txt_team2_score2"
+                        android:layout_width="56dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="20sp" />
+
+                    <ImageView
+                        android:id="@+id/img_team2_score2"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/placeholder" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:padding="4dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/placeholder" />
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txt_team2_score3"
+                        android:layout_width="56dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="20sp" />
+
+                    <ImageView
+                        android:id="@+id/img_team2_score3"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/placeholder" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txt_team2_score4"
+                        android:layout_width="56dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="20sp" />
+
+                    <ImageView
+                        android:id="@+id/img_team2_score4"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/placeholder" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txt_team2_score5"
+                        android:layout_width="56dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="20sp" />
+
+                    <ImageView
+                        android:id="@+id/img_team2_score5"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/placeholder" />
+                </LinearLayout>
             </LinearLayout>
 
         </LinearLayout>
