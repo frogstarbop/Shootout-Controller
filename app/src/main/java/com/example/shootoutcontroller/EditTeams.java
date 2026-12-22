@@ -17,7 +17,6 @@ import java.util.Set;
 
 public class EditTeams extends AppCompatActivity {
 
-    //List of fields that are used to get the player numbers
     private static final int[] FIELDS = {R.id.player1_number, R.id.player2_number,
             R.id.player3_number, R.id.player4_number, R.id.player5_number};
 
@@ -47,9 +46,6 @@ public class EditTeams extends AppCompatActivity {
         findViewById(R.id.btn_edit_team_next).setOnClickListener(v -> next(team));
     }
 
-    /*
-     *
-     */
     private void next(int team) {
         String[] numbers = new String[5];
         //the set of numbers that have already been used
@@ -80,10 +76,12 @@ public class EditTeams extends AppCompatActivity {
         Class<?> target = team == 0 ? EditTeams.class
                 : timed ? ShootoutActivity.class : ShootoutNoTimerActivity.class;
 
-        //Create a new intent and pass the team number, players, and keeper for the current team
+        //Create a new intent and pass the team number, name, players, and keeper for the current team
         Intent intent = new Intent(this, target);
         intent.putExtras(getIntent()); // carries Team 1 and the timing choice forward
         intent.putExtra("team", 1);
+        String name = ((EditText) findViewById(R.id.team_name)).getText().toString().trim();
+        intent.putExtra("name" + team, name.isEmpty() ? "Team " + (team + 1) : name);
         intent.putExtra("players" + team, numbers);
         intent.putExtra("keeper" + team, keeper);
         //Start the next activity

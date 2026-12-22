@@ -20,6 +20,14 @@
             android:text="Edit Team x"
             android:textSize="35sp"
             android:gravity="center"/>
+        <EditText
+            android:id="@+id/team_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapWords"
+            android:maxLength="20"
+            android:gravity="center"
+            android:hint="Enter team name... (or leave blank for Team 1/2)"/>
         <View
             android:layout_width="match_parent"
             android:layout_height="2dp"
