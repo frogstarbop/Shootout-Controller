@@ -14,8 +14,6 @@ import com.example.shootoutcontroller.databinding.ActivityHomeBinding;
 
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.Button;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -34,16 +32,13 @@ public class HomeActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        Button testStartButton = findViewById(R.id.btn_start_without_timing);
-        testStartButton.setOnClickListener(new View.OnClickListener(){
-            @Override
-            public void onClick(View v) {
-                testStart();
-            }
-        });
+        findViewById(R.id.btn_start_with_timing).setOnClickListener(v -> openEditTeams(true));
+        findViewById(R.id.btn_start_without_timing).setOnClickListener(v -> openEditTeams(false));
     }
-    private void testStart(){
-        Intent intent = new Intent(HomeActivity.this, EditTeams.class);
+
+    private void openEditTeams(boolean timed) {
+        Intent intent = new Intent(this, EditTeams.class);
+        intent.putExtra("timed", timed);
         startActivity(intent);
     }
 
