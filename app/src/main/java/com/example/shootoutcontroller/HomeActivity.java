@@ -1,5 +1,6 @@
 package com.example.shootoutcontroller;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +14,8 @@ import com.example.shootoutcontroller.databinding.ActivityHomeBinding;
 
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -31,23 +34,17 @@ public class HomeActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-//        setSupportActionBar(binding.toolbar);
-
-//        NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
-//                .findFragmentById(R.id.nav_host_fragment_content_main);
-
-//        if (navHostFragment != null) {
-//            NavController navController = navHostFragment.getNavController();
-//
-//            appBarConfiguration = new AppBarConfiguration.Builder(navController.getGraph()).build();
-//            NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
-//        }
-
-//        binding.fab.setOnClickListener(
-//                view -> Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-//                        .setAnchorView(R.id.fab)
-//                        .setAction("Action", null).show()
-//        );
+        Button testStartButton = findViewById(R.id.btn_start_without_timing);
+        testStartButton.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                testStart();
+            }
+        });
+    }
+    private void testStart(){
+        Intent intent = new Intent(HomeActivity.this, EditTeams.class);
+        startActivity(intent);
     }
 
     @Override
@@ -71,16 +68,4 @@ public class HomeActivity extends AppCompatActivity {
 
         return super.onOptionsItemSelected(item);
     }
-
-//    @Override
-//    public boolean onSupportNavigateUp() {
-//        NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
-//                .findFragmentById(R.id.nav_host_fragment_content_main);
-//        boolean handled = false;
-//        if (navHostFragment != null) {
-//            NavController navController = navHostFragment.getNavController();
-//            handled = NavigationUI.navigateUp(navController, appBarConfiguration);
-//        }
-//        return handled || super.onSupportNavigateUp();
-//    }
 }
