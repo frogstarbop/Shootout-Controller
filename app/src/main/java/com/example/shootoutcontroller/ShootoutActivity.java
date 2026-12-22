@@ -3,6 +3,7 @@ package com.example.shootoutcontroller;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -41,6 +42,9 @@ public class ShootoutActivity extends AppCompatActivity {
     private String[][] players = new String[2][];
     //Keepers (only two, no need for 2d)
     private String[] keepers = new String[2];
+    private String[] names = new String[2];
+    private int page = 0; // which series of five is on screen
+    private float downX;
     private int player = -1; // -1 until a shot taker is chosen
 
     private CountDownTimer timer;
@@ -67,6 +71,7 @@ public class ShootoutActivity extends AppCompatActivity {
         for (int t = 0; t < 2; t++) {
             players[t] = getIntent().getStringArrayExtra("players" + t);
             keepers[t] = getIntent().getStringExtra("keeper" + t);
+            names[t] = getIntent().getStringExtra("name" + t);
         }
 
         //if this is a timed window......
@@ -102,8 +107,83 @@ public class ShootoutActivity extends AppCompatActivity {
             public void handleOnBackPressed() { confirmExit(); }
         });
 
-        updateScore();
+        setText(R.id.txt_team1_name, names[0]);
+        setText(R.id.txt_team2_name, names[1]);
+        // Tap a result to edit it, swipe across the results to change set
+        for (int t = 0; t < 2; t++) {
+            for (int i = 0; i < 5; i++) {
+                addBoardTouch(findViewById(IMAGES[t][i]), t, i);
+                addBoardTouch(findViewById(NUMBERS[t][i]), t, i);
+            }
+        }
+        render();
         choosePlayer();
+    }
+
+    private void addBoardTouch(View view, int team, int slot) {
+        view.setOnClickListener(v -> editShot(team, slot));
+        view.setOnTouchListener((v, e) -> {
+            if (e.getAction() == MotionEvent.ACTION_DOWN) downX = e.getRawX();
+            if (e.getAction() == MotionEvent.ACTION_UP) {
+                float dx = e.getRawX() - downX;
+                if (Math.abs(dx) < 100) v.performClick();
+                else {
+                    int last = Math.max(0, (state.shots.size() - 1) / 10);
+                    page = Math.max(0, Math.min(last, page + (dx < 0 ? 1 : -1)));
+                    render();
+                }
+            }
+            return true;
+        });
+    }
+
+    private void editShot(int team, int slot) {
+        ShootoutState.Shot shot = state.shotAt(page, team, slot);
+        // Nothing to edit without a result, and no editing while the clock runs
+        if (shot == null || running) return;
+        new AlertDialog.Builder(this)
+                .setTitle("Edit " + names[team] + " #" + players[team][shot.player])
+                .setItems(new String[]{"Successful", "Missed"}, (d, which) -> {
+                    boolean wasOver = state.winner() >= 0;
+                    shot.scored = which == 0;
+                    render();
+                    int winner = state.winner();
+                    findViewById(isTimed() ? R.id.btn_start_stop : R.id.btn_record).setEnabled(winner < 0);
+                    if (winner >= 0) {
+                        // The edit ended it, so drop any half-finished shot
+                        player = -1;
+                        if (isTimed()) resetTimer();
+                        showWinner(winner);
+                    }
+                    else if (wasOver) choosePlayer();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void render() {
+        clearImages();
+        for (int t = 0; t < 2; t++) {
+            for (int i = 0; i < 5; i++) {
+                ShootoutState.Shot shot = state.shotAt(page, t, i);
+                if (shot == null) continue;
+                //Find the appropriate imageview for the current shot
+                ImageView image = findViewById(IMAGES[t][i]);
+                //Set the image resource to the appropriate result
+                image.setImageResource(shot.scored ? R.drawable.check : R.drawable.cross);
+                setText(NUMBERS[t][i], "#" + players[t][shot.player]);
+            }
+        }
+        updateScore();
+    }
+
+    private void showWinner(int winner) {
+        new AlertDialog.Builder(this)
+                .setTitle(names[winner] + " wins!")
+                .setMessage(state.goals(0) + " - " + state.goals(1))
+                .setPositiveButton("View board", null)
+                .setNegativeButton("Home", (d, w) -> goHome())
+                .show();
     }
 
     /*
@@ -111,33 +191,30 @@ public class ShootoutActivity extends AppCompatActivity {
      */
     private void choosePlayer() {
         //Get the current team
-        int t = state.team;
+        int t = state.team();
         //Initialize a set of labels and indexes
         List<String> labels = new ArrayList<>();
         List<Integer> indexes = new ArrayList<>();
         //Populate the sets of labels and indexes
         for (int i = 0; i < 5; i++) {
-            if (!state.used[t][i]) {
+            if (!state.used(t, i)) {
                 labels.add("#" + players[t][i]);
                 indexes.add(i);
             }
         }
         //Create a dialog that appears to select a player
         new AlertDialog.Builder(this)
-                .setTitle("Team " + (t + 1) + ": who is taking the shot?")
+                .setTitle(names[t] + ": who is taking the shot?")
                 .setItems(labels.toArray(new String[0]), (d, which) -> {
                     player = indexes.get(which);
-                    // Starting a new set of five: clear the board
-                    if (state.taken[0] == state.taken[1] && state.taken[0] > 0 && state.taken[0] % 5 == 0) {
-                        clearImages();
-                    }
+                    // Starting a new set of five: show a fresh board
+                    page = state.shots.size() / 10;
+                    render();
                     String keeper = keepers[1 - t];
-                    setText(R.id.txt_current_team, "Current team: Team " + (t + 1));
+                    setText(R.id.txt_current_team, "Current team: " + names[t]);
                     setText(R.id.txt_current_player, "Current player: #" + players[t][player]
                             + (keeper.isEmpty() ? "" : " (GK #" + keeper + ")"));
                 })
-                .setCancelable(false)
-                .setNeutralButton("Exit", (d, w) -> finish())
                 .show();
     }
 
@@ -222,17 +299,12 @@ public class ShootoutActivity extends AppCompatActivity {
      Finish a shot
      */
     private void finishShot(boolean scored) {
-        //Find the appropriate imageview for the current shot
-        int slot = state.taken[state.team] % 5;
-        setText(NUMBERS[state.team][slot], "#" + players[state.team][player]);
-        ImageView image = findViewById(IMAGES[state.team][slot]);
-        //Set the image resource to the appropriate result
-        image.setImageResource(scored ? R.drawable.check : R.drawable.cross);
         //Record to the state the player and the result
+        page = state.shots.size() / 10;
         state.record(player, scored);
         //Reset the player selected status
         player = -1;
-        updateScore();
+        render();
         //If this is a timed shootout then reset the timer
         if (isTimed()) resetTimer();
 
@@ -245,12 +317,7 @@ public class ShootoutActivity extends AppCompatActivity {
         }
         //If there is a winner, display
         findViewById(isTimed() ? R.id.btn_start_stop : R.id.btn_record).setEnabled(false);
-        new AlertDialog.Builder(this)
-                .setTitle("Team " + (winner + 1) + " wins!")
-                .setMessage(state.goals[0] + " - " + state.goals[1])
-                .setPositiveButton("View board", null)
-                .setNegativeButton("Home", (d, w) -> goHome())
-                .show();
+        showWinner(winner);
     }
 
     /*
@@ -258,9 +325,10 @@ public class ShootoutActivity extends AppCompatActivity {
      */
     private void updateScore() {
         //check if it is sudden death and adjust if necessary
-        boolean suddenDeath = state.taken[0] >= 5 && state.taken[1] >= 5 && state.winner() < 0;
-        setText(R.id.text_score, "Score: " + state.goals[0] + " - " + state.goals[1]
-                + (suddenDeath ? "\nSudden death" : ""));
+        boolean suddenDeath = state.shots.size() >= 10 && state.winner() < 0;
+        setText(R.id.text_score, "Score: " + state.goals(0) + " - " + state.goals(1)
+                + (suddenDeath ? "\nSudden death" : "")
+                + (state.shots.size() > 10 ? "\nSet " + (page + 1) + " (swipe results)" : ""));
     }
 
     /*

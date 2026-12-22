@@ -1,38 +1,66 @@
 package com.example.shootoutcontroller;
 
-public class ShootoutState {
-    //List for the amount of shots taken by each team
-    public final int[] taken = new int[2];
-    //List for the amount of goals scored by each team
-    public final int[] goals = new int[2];
-    //List of players that have been used in each teanm
-    public final boolean[][] used = new boolean[2][5];
-    //Current team
-    public int team = 0; // 0 = Team 1, 1 = Team 2
+import java.util.ArrayList;
+import java.util.List;
 
-    /*
-    Record a player's shot result
-     */
+public class ShootoutState {
+    public static class Shot {
+        public final int team, player;
+        public boolean scored;
+        Shot(int team, int player, boolean scored) {
+            this.team = team;
+            this.player = player;
+            this.scored = scored;
+        }
+    }
+
+    // Every shot in the order taken. Everything else is worked out from this, so edits just work
+    public final List<Shot> shots = new ArrayList<>();
+
+    /** Team (0 or 1) to shoot next. FIH: the starting team alternates each series of five. */
+    public int team() {
+        return (shots.size() / 10 + shots.size() % 10) % 2;
+    }
+
     public void record(int player, boolean scored) {
-        used[team][player] = true;
-        taken[team]++;
-        if (scored) goals[team]++;
-        // All five have had a go, so they're all available again
-        if (taken[team] % 5 == 0) used[team] = new boolean[5];
-        // the starting team alternates each series of five, so whoever
-        // shot last in this series also shoots first in the next one
-        boolean seriesOver = taken[0] == taken[1] && taken[0] % 5 == 0;
-        if (!seriesOver) team = 1 - team;
+        shots.add(new Shot(team(), player, scored));
+    }
+
+    public int goals(int team) {
+        int total = 0;
+        for (Shot s : shots) if (s.team == team && s.scored) total++;
+        return total;
+    }
+
+    /** Has this player already gone in the current series? */
+    public boolean used(int team, int player) {
+        for (int i = shots.size() / 10 * 10; i < shots.size(); i++) {
+            if (shots.get(i).team == team && shots.get(i).player == player) return true;
+        }
+        return false;
+    }
+
+    /** The shot in a given series and slot (0-4) for a team, or null if not taken yet. */
+    public Shot shotAt(int series, int team, int slot) {
+        for (int i = series * 10; i < Math.min(shots.size(), series * 10 + 10); i++) {
+            if (shots.get(i).team == team && slot-- == 0) return shots.get(i);
+        }
+        return null;
     }
 
     /** Returns 0 or 1 for the winning team, or -1 if still undecided. */
     public int winner() {
-        if (taken[0] <= 5 && taken[1] <= 5) {
-            // Win once the other team can't catch up with its remaining shots
-            if (goals[0] > goals[1] + 5 - taken[1]) return 0;
-            if (goals[1] > goals[0] + 5 - taken[0]) return 1;
-        } else if (taken[0] == taken[1] && goals[0] != goals[1]) {
-            return goals[0] > goals[1] ? 0 : 1;
+        int[] taken = new int[2], goals = new int[2];
+        // Replay in order, so an edit to an early shot is judged at the right moment
+        for (Shot s : shots) {
+            taken[s.team]++;
+            if (s.scored) goals[s.team]++;
+            if (taken[0] <= 5 && taken[1] <= 5) {
+                if (goals[0] > goals[1] + 5 - taken[1]) return 0;
+                if (goals[1] > goals[0] + 5 - taken[0]) return 1;
+            } else if (taken[0] == taken[1] && goals[0] != goals[1]) {
+                return goals[0] > goals[1] ? 0 : 1;
+            }
         }
         return -1;
     }
