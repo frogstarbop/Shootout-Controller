@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.navigation.ui.AppBarConfiguration;
+import android.net.Uri;
 
 import com.example.shootoutcontroller.databinding.ActivityHomeBinding;
 
@@ -34,6 +35,14 @@ public class HomeActivity extends AppCompatActivity {
         });
         findViewById(R.id.btn_start_with_timing).setOnClickListener(v -> openEditTeams(true));
         findViewById(R.id.btn_start_without_timing).setOnClickListener(v -> openEditTeams(false));
+        findViewById(R.id.btn_licenses).setOnClickListener(v ->
+                startActivity(new Intent(this, LicensesActivity.class)));
+        findViewById(R.id.btn_source_code).setOnClickListener(v ->
+                {
+                   String url = "https://github.com/frogstarbop/Shootout-Controller";
+                   Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                   startActivity(intent);
+                });
     }
 
     /*
