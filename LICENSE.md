@@ -2,6 +2,7 @@ Copyright (c) 2026 Hayden Gillanders - [hdgillanders@gmail.com](mailto:hdgilland
 
 Shootout Controller is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. A copy of the GNU General Public License v3 is available below
 
+All images used are the own work of the author - Copyright (c) Hayden Gillanders - [hdgillanders@gmail.com](mailto:hdgillanders@gmail.com)
 
 ### GNU GENERAL PUBLIC LICENSE
 Version 3, 29 June 2007
