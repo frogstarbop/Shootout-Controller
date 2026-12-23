@@ -8,6 +8,25 @@ Functionality includes
 - Automatic switching to sudden death, and handling of the different team order automatically
 - Score tracking and win checking
 
+## How to install
+
+### Step 1: Download the APK on Your Phone
+
+1. Tap Releases (you may need to scroll down on the mobile layout to find it).
+2. Tap Assets under the latest release version, then tap the .apk file to download it.
+
+### Step 2: Allow Unknown Apps & Install
+
+1. Once the download finishes, tap the Open notification at the bottom of your screen (or open your phone's Files / My Files app and go to Downloads).
+2. Tap the .apk file.
+3. If prompted with "For your security, your phone currently isn't allowed to install unknown apps from this source":
+	• Tap Settings on the popup.
+	• Toggle on Allow from this source.
+	• Tap the Back arrow to return to the installer.
+4. Tap Install.
+
+(Note: Because this is a self-signed app not downloaded from the Google Play Store, Google Play Protect may show a warning saying "Unknown developer" or "Blocked by Play Protect." Tap More details > Install anyway to proceed.)
+
 ## How to use
 Select the mode you wish to use - either timed or untimed. Regardless of the option you select, you will first be prompted to enter the player numbers of those taking shots. The order of the players in this menu does not matter.
 
