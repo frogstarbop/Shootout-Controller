@@ -7,6 +7,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -84,7 +85,21 @@ public class EditTeams extends AppCompatActivity {
         intent.putExtra("name" + team, name.isEmpty() ? "Team " + (team + 1) : name);
         intent.putExtra("players" + team, numbers);
         intent.putExtra("keeper" + team, keeper);
-        //Start the next activity
-        startActivity(intent);
+        //After both teams have been entered, let the umpire choose who takes the first shot
+        if (team == 1) {
+            String name0 = intent.getStringExtra("name0");
+            String name1 = intent.getStringExtra("name1");
+            new AlertDialog.Builder(this)
+                    .setTitle("Which team starts?")
+                    .setItems(new String[]{name0, name1}, (dialog, which) -> {
+                        intent.putExtra("startingTeam", which);
+                        startActivity(intent);
+                    })
+                    .setCancelable(false)
+                    .show();
+        } else {
+            //Start the next team page
+            startActivity(intent);
+        }
     }
 }
