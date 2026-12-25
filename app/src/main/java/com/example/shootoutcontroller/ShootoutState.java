@@ -4,6 +4,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ShootoutState {
+    private final int startingTeam;
+
+    public ShootoutState() {
+        this(0);
+    }
+
+    public ShootoutState(int startingTeam) {
+        this.startingTeam = startingTeam == 1 ? 1 : 0;
+    }
+
     public static class Shot {
         public final int team, player;
         public boolean scored;
@@ -19,7 +29,7 @@ public class ShootoutState {
 
     /** Team (0 or 1) to shoot next. FIH: the starting team alternates each series of five. */
     public int team() {
-        return (shots.size() / 10 + shots.size() % 10) % 2;
+        return (startingTeam + shots.size() / 10 + shots.size() % 10) % 2;
     }
 
     public void record(int player, boolean scored) {

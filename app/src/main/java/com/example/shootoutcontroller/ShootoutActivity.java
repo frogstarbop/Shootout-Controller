@@ -37,7 +37,7 @@ public class ShootoutActivity extends AppCompatActivity {
     };
 
     //Singleton of the shootout state
-    private final ShootoutState state = new ShootoutState();
+    private ShootoutState state;
     //list of players, separated 2d like the image fields
     private String[][] players = new String[2][];
     //Keepers (only two, no need for 2d)
@@ -66,6 +66,8 @@ public class ShootoutActivity extends AppCompatActivity {
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return insets;
         });
+
+        state = new ShootoutState(getIntent().getIntExtra("startingTeam", 0));
 
         //Get the players and keepers from the passed intents from the previous editteam pages
         for (int t = 0; t < 2; t++) {
