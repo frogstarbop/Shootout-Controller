@@ -45,3 +45,17 @@ You can also input a team name and goalkeeper number, although these are optiona
 
 ### Sudden Death
 The logic for sudden death works automatically - the team order will be reversed every 5 shots (including the first instance of sudden death), and the win conditions are assessed automatically on the completion of each shot
+
+## Running tests
+
+Run the local shootout-state tests with:
+
+```sh
+sh gradlew testDebugUnitTest
+```
+
+Run the Espresso application flows on a connected Android device or emulator with:
+
+```sh
+sh gradlew connectedDebugAndroidTest
+```
